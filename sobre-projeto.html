@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeaColher - Sobre o Projeto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --soft-blue: #e0f2fe;
+            --deep-blue: #0369a1;
+            --lavender: #f5f3ff;
+            --accent-purple: #8b5cf6;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+            --box-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--soft-blue);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        @keyframes pageLoadReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            animation: pageLoadReveal 0.6s cubic-bezier(0.16, 1, 0.8, 1) both;
+        }
+
+        .hero, .container {
+            animation: pageLoadReveal 0.8s cubic-bezier(0.16, 1, 0.8, 1) both;
+            animation-delay: 0.3s;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: var(--deep-blue);
+        }
+
+        .nav-logo img {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-purple);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .btn-nav {
+            padding: 8px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            background: var(--white);
+            border: 2px solid #cbd5e1; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .btn-nav:hover, .btn-nav.active {
+            background: var(--white);
+            color: var(--accent-purple);
+            border-color: var(--accent-purple);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+        }
+
+        .hero {
+            padding: 80px 5%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 8px solid var(--white);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-text { flex: 1.2; }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+            color: var(--deep-blue);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+        }
+
+        .section-title i { color: var(--accent-purple); }
+
+        /* Estilização da caixa de informações do projeto */
+        .project-box {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .project-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border-left: 5px solid var(--accent-purple);
+            cursor: pointer;
+            transition: transform 0.4s ease-in-out, 
+                        box-shadow 0.4s ease-in-out, 
+                        border-left-color 0.3s ease;
+        }
+
+        .project-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 16px rgba(3, 105, 161, 0.06);
+            border-left-color: var(--deep-blue);
+        }
+
+        .project-card.clicking {
+            transform: scale(1.02); 
+            box-shadow: 0 12px 24px rgba(3, 105, 161, 0.12);
+            border-left-color: var(--deep-blue);
+        }
+
+        .project-header-info {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--deep-blue);
+            margin-bottom: 12px;
+        }
+
+        .project-header-info span.tag { 
+            color: var(--text-light); 
+            font-weight: 400; 
+            font-size: 0.85rem; 
+            background: var(--lavender);
+            padding: 4px 12px;
+            border-radius: 50px;
+            border: 1px solid #e9e3ff;
+        }
+
+        .project-body-content {
+            background-color: var(--box-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+
+        footer {
+            background: var(--white);
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid #eee;
+            margin-top: 80px;
+        }
+
+        .footer-school { font-size: 0.9rem; color: var(--text-light); margin-top: 10px; }
+        .footer-socials { display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+        .footer-socials a { color: var(--text-light); font-size: 1.3rem; transition: 0.3s; text-decoration: none; }
+        .footer-socials a.insta:hover { color: #cc2366; }
+        .footer-socials a.yt:hover { color: #ff0000; }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 40px; }
+            .hero-text p { text-align: center; }
+            .hero-image img { max-width: 300px; }
+            header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="top: -100px; left: -100px;"></div>
+    <div class="blob" style="bottom: 100px; right: -100px; background: #fae8ff;"></div>
+
+    <header>
+    <div class="nav-logo">
+        <img src="logo.jpg" alt="Logo TeaColher">
+        TEAcolher
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html" class="btn-nav">Início</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="logo.jpg" alt="Estrutura e Foco TeaColher">
+        </div>
+        <div class="hero-text">
+            <h1>Conheça a história e os pilares por trás do TEAcolher.</h1>
+            <p>
+                O <strong>TEAcolher</strong> nasceu da união de estudantes de tecnologia movidos pelo desejo de fazer a diferença. Mais do que construir um ambiente digital com linhas de código, nossa missão é estruturar uma verdadeira rede de apoio, informação limpa e acessível. Abaixo, detalhamos cada objetivo fundamental que guia o desenvolvimento da nossa plataforma.
+            </p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div id="detalhes-projeto" style="margin-top: 20px;">
+            <div class="section-title">
+                <i class="fa-solid fa-circle-info"></i>
+                <h2>Pilares da nossa Iniciativa</h2>
+            </div>
+            
+            <div class="project-box">
+                <div class="project-card">
+                    <div class="project-header-info">
+                        <span><i class="fa-solid fa-seedling"></i> Quem Somos e Como Surgimos</span>
+                        <span class="tag">Origem</span>
+                    </div>
+                    <div class="project-body-content">
+                        <p>Somos estudantes do 2º ano do curso de Desenvolvimento de Sistemas na EEEP Francisco Lima de Aguiar. O TeaColher surgiu como uma resposta à necessidade observada de espalhar informações confiáveis e humanizadas sobre o Transtorno do Espectro Autista (TEA), aplicando os conhecimentos técnicos que adquirimos em prol da comunidade escolar e da sociedade.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header-info">
+                        <span><i class="fa-solid fa-bullseye"></i> Nossa Missão e Valores</span>
+                        <span class="tag">Propósito</span>
+                    </div>
+                    <div class="project-body-content">
+                        <p>Nossa missão principal é combater o preconceito através da educação e da conscientização. Acreditamos firmemente que o respeito e a empatia surgem a partir do conhecimento. Queremos desmistificar conceitos errados sobre o espectro e mostrar como atitudes simples no cotidiano favorecem diretamente a inclusão escolar e social.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header-info">
+                        <span><i class="fa-solid fa-cubes"></i> Recursos do Nosso Painel</span>
+                        <span class="tag">Conteúdo</span>
+                    </div>
+                    <div class="project-body-content">
+                        <p>Para abranger os mais diversos públicos, planejamos e estruturamos nossa plataforma de forma categorizada:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.6;">
+                            <li><strong>Podcasts:</strong> Discussões em áudio leves e dinâmicas para disseminar conhecimento de forma prática.</li>
+                            <li><strong>Obras e E-books:</strong> Indicações de leituras e livros fundamentais focados na área pedagógica e de acolhimento.</li>
+                            <li><strong>Vivências:</strong> Espaço dedicado a expor histórias reais e relatos que geram identificação profunda.</li>
+                            <li><strong>Chats e Comunidade:</strong> Canais interativos planejados para aproximar e conectar ideias de apoio mútuo.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header-info">
+                        <span><i class="fa-solid fa-graduation-cap"></i> Educação e Impacto Social</span>
+                        <span class="tag">Futuro</span>
+                    </div>
+                    <div class="project-body-content">
+                        <p>Esperamos que o TEAcolher atue como uma ferramenta viva de consulta e aprendizado. Seja auxiliando professores a compreenderem a importância do Plano de Ensino Individualizado (PEI), orientando famílias a reconhecerem sinais de sobrecarga sensorial, ou simplesmente ensinando colegas de classe a se comunicarem de forma mais clara e acolhedora.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="nav-logo" style="justify-content: center; margin-bottom: 15px;">
+            <img src="logo.jpg" alt="Logo TeaColher">
+            TEAcolher
+        </div>
+        <p>2026 Projeto TEAcolher</p>
+        <p class="footer-school">EEEP Francisco Lima de Aguiar | 2º Curso de Desenvolvimento de Sistemas</p>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/tea_collher/" target="_blank" class="insta" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@TEA-colher" target="_blank" class="yt" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('clicking');
+            });
+        });
+    </script>
+</body>
+</html>

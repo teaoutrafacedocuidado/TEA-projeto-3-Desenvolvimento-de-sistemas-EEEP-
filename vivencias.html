@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivências - TEAcolher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-blue: #e0f2fe;
+            --deep-blue: #0369a1;
+            --accent-purple: #8b5cf6;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--soft-blue);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        @keyframes pageLoadReveal {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header { animation: pageLoadReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .main-wrapper { animation: pageLoadReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 0.3s; }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* LOGO PADRONIZADA EM 60PX */
+        .nav-logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+            font-weight: 700; 
+            font-size: 2.2rem; 
+            color: var(--deep-blue); 
+        }
+        .nav-logo img { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            border: 2px solid var(--accent-purple); 
+            object-fit: cover; 
+        }
+
+        nav ul { display: flex; list-style: none; gap: 15px; }
+        
+        .btn-nav {
+            padding: 8px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            background: var(--white);
+            border: 2px solid #cbd5e1; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .btn-nav:hover, .btn-nav.active {
+            background: var(--white);
+            color: var(--accent-purple);
+            border-color: var(--accent-purple);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+        }
+
+        .main-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        .section-title i { color: var(--accent-purple); }
+
+        .subtitle {
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Containers de Depoimentos Otimizados para Qualquer Tela */
+        .interview-container {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 10px 30px rgba(3, 105, 161, 0.04);
+            margin-bottom: 50px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .interview-container:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.08);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.2);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--deep-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .profile-info h3 {
+            color: var(--deep-blue);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .profile-info p {
+            color: var(--accent-purple);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .interview-block {
+            margin-bottom: 25px;
+        }
+
+        .question {
+            font-size: 1.1rem;
+            color: var(--deep-blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .question i {
+            color: var(--accent-purple);
+            margin-top: 5px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .answer {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        .highlight-quote {
+            background: rgba(255, 255, 255, 0.6);
+            border-left: 4px solid var(--accent-purple);
+            padding: 15px 20px;
+            margin: 30px 0;
+            border-radius: 0 16px 16px 0;
+            font-style: italic;
+            color: var(--text-dark);
+        }
+
+        footer { background: var(--white); padding: 40px 5%; text-align: center; border-top: 1px solid #eee; margin-top: 80px; }
+
+        /* REGRAS DE RESPONSIVIDADE PARA TABLETS E CELULARES */
+        @media (max-width: 768px) {
+            header { 
+                flex-direction: column; 
+                gap: 15px; 
+                padding: 15px 2%;
+            }
+            
+            .nav-logo {
+                font-size: 1.4rem;
+            }
+
+            .main-wrapper {
+                padding: 20px 4%;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            .interview-container { 
+                padding: 20px; 
+                border-radius: 18px;
+                margin-bottom: 35px;
+            }
+
+            .profile-header { 
+                flex-direction: column; 
+                text-align: center; 
+                gap: 10px;
+                padding-bottom: 15px;
+            }
+
+            .answer { 
+                padding-left: 0; 
+                font-size: 0.95rem;
+            }
+
+            .question {
+                font-size: 1rem;
+            }
+
+            .highlight-quote {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="top: -100px; left: -100px;"></div>
+    <div class="blob" style="bottom: 100px; right: -100px; background: #fae8ff;"></div>
+
+    <header>
+        <div class="nav-logo">
+            <img src="logo.jpg" alt="Logo TeaColher">
+            TEAcolher
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="btn-nav">Início</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-wrapper">
+        <div class="section-title">
+            <i class="fa-solid fa-comments"></i>
+            <h2>Depoimentos e Vivências</h2>
+        </div>
+        <p class="subtitle">Relatos reais de quem vivencia o autismo no dia a dia. Vozes que acolhem, ensinam e fortalecem a nossa comunidade.</p>
+
+        <section class="interview-container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-heart"></i>
+                </div>
+                <div class="profile-info">
+                    <h3>Edvania Rodrigues</h3>
+                    <p><i class="fa-solid fa-heart"></i> Mãe Atípica</p>
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Como mudou sua vida depois do diagnóstico do seu filho(a)?</span>
+                </div>
+                <div class="answer">
+                    Eu sendo mãe enxergava algumas características mas não tinha certeza. Pessoas próximas diziam que era coisa da minha cabeça, que minha filha era desse jeito por ser tímida e ter obesidade no período do diagnóstico.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Em algum momento você já se sentiu sozinha nessa caminhada?</span>
+                </div>
+                <div class="answer">
+                    Muitas vezes por desgaste emocional, atipicidades que minha filha apresentava e eu não queria associar ao diagnóstico.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Quem mais te ajudou durante essa trajetória?</span>
+                </div>
+                <div class="answer">
+                    É um processo solitário, você senti até culpa por não ter quem ajudar. Meu único apoio emocional é meu marido.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Qual foi um momento marcante ou especial que você guarda com carinho?</span>
+                </div>
+                <div class="answer">
+                    O dia que a psicóloga fez os testes e confirmou o TEA, aquele laudo também foi um pertencimento, pois eu não estava enlouquecendo.
+                </div>
+            </div>
+
+            <div class="highlight-quote">
+                <p>"O dia que a psicóloga fez os testes e confirmou o TEA, aquele laudo também foi um pertencimento, pois eu não estava enlouquecendo."</p>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Qual foi um momento em que você se sentiu muito orgulhosa do seu filho(a)?</span>
+                </div>
+                <div class="answer">
+                    Em todas as conquistas dela eu tenho orgulho de onde ela vai chegar e de todo o crescimento dela.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Que mudanças fariam mais diferença na vida das famílias atípicas?</span>
+                </div>
+                <div class="answer">
+                    A falta de assistência pelo SUS, a dificuldade de conseguir as terapias da equipe multidisciplinar e quando consegue algum profissional tem o outro desafio, ter a continuidade do atendimento.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Qual conselho você daria para si mesma no começo dessa caminhada?</span>
+                </div>
+                <div class="answer">
+                    Toda paciência é pouco, muitas vezes sou falha e sei que preciso de acompanhante psicólogo, porém não tenho.
+                </div>
+            </div>
+        </section>
+
+        <section class="interview-container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-heart"></i>
+                </div>
+                <div class="profile-info">
+                    <h3>Fabiana Alves</h3>
+                    <p><i class="fa-solid fa-heart"></i> Mãe Atípica da Ruth Maria</p>
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>1. Como foi para você perceber os primeiros sinais de autismo na Ruth Maria ainda tão pequena?</span>
+                </div>
+                <div class="answer">
+                    Foi muito difícil perceber que ela tinha comportamentos diferentes das outras crianças. Desde os 6 meses eu notava que ela balançava o corpo, batia a cabeça, fazia gestos com as mãos e não gostava de contato. Isso me deixou preocupada e me fez procurar respostas.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>2. Quais foram os maiores desafios emocionais que você enfrentou após ouvir a suspeita do diagnóstico?</span>
+                </div>
+                <div class="answer">
+                    O maior desafio foi aceitar e entender o que estava acontecendo. Eu chorei muito porque não sabia como lidar, mas pedi força a Deus para continuar firme e cuidar da minha filha da melhor forma possível.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>3. De que forma o apoio da sua família ajudou você a lidar com a rotina e os cuidados da Ruth Maria?</span>
+                </div>
+                <div class="answer">
+                    Minha família foi muito importante em todos os momentos. Eu tive apoio do pai dela, dos irmãos e dos parentes, e isso me deu mais força para enfrentar as dificuldades do dia a dia.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>4. Como foi o momento mais difícil que você viveu, quando sua filha precisou ficar internada na UTI?</span>
+                </div>
+                <div class="answer">
+                    Foi o momento mais marcante e assustador da minha vida. Ver minha filha entubada na UTI por três dias foi muito doloroso, mas graças a Deus ela conseguiu se recuperar e voltar para casa.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>5. O que mudou na sua vida e na sua forma de enxergar o mundo depois da chegada da Ruth Maria?</span>
+                </div>
+                <div class="answer">
+                    Ela me ensinou a ter mais amor, mais paciência, esperança e fé. Também aprendi a não julgar ninguém, porque só quem vive sabe as dificuldades que uma família enfrenta.
+                </div>
+            </div>
+
+            <div class="highlight-quote">
+                <p>"O autismo não tem cara e não é doença. Essa frase representa respeito e conscientização. O autismo não define quem a pessoa é, e cada criança é única."</p>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>6. Que mensagem você gostaria de deixar para outras mães que estão começando a viver a maternidade atípica?</span>
+                </div>
+                <div class="answer">
+                    Eu diria para nunca perderem a esperança e sempre procurarem ajuda profissional. No começo é difícil, mas com amor, apoio e fé conseguimos enfrentar tudo pelos nossos filhos.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>7. Quando você diz que “autismo não tem cara e não é doença”, o que essa frase representa para você e sua família?</span>
+                </div>
+                <div class="answer">
+                    Essa frase representa respeito e conscientização. O autismo não define quem a pessoa é, e cada criança é única. Minha filha é muito especial e merece ser amada e compreendida como qualquer outra criança.
+                </div>
+            </div>
+        </section>
+
+        <section class="interview-container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-heart"></i>
+                </div>
+                <div class="profile-info">
+                    <h3>Erlane Souza da Silva</h3>
+                    <p><i class="fa-solid fa-heart"></i> Mãe Atípica do Davi</p>
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>1. Qual é o seu nome e qual o nome e idade do seu filho?</span>
+                </div>
+                <div class="answer">
+                    Meu nome é Erlane Souza da Silva, meu filho se chama Davi da Silva Viana, ele tem quatro anos.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>2. Quando vocês receberam o diagnóstico de autismo e como aconteceu?</span>
+                </div>
+                <div class="answer">
+                    Há um ano atrás a gente teve o diagnóstico de autismo. Nós levamos ele no neurologista e no neuro pediátrica e nisso a gente teve diagnóstico de autismo. Ele é nível dois de suporte.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>3. Como foi receber esse diagnóstico?</span>
+                </div>
+                <div class="answer">
+                    Quando a gente recebeu esse diagnóstico a gente teve dois pensamentos. A gente teve um alívio por saber o que ele tinha, porque ele era uma criança muito agitada, ele era uma criança que não dormia bem à noite e a gente via que ele tinha algumas coisas diferentes de outras crianças. E outra foi assim: como é que vai ser daqui pra frente com ele? Como a gente vai conseguir cuidar dele? Como vai ser o mundo dele com as terapias? E até quando ele vai precisar fazer terapia?
+                </div>
+            </div>
+
+            <div class="highlight-quote">
+                <p>"A gente teve um alívio por saber o que ele tinha... E outra foi assim: como é que vai ser daqui pra frente com ele? Como a gente vai conseguir cuidar dele?"</p>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>4. Como você vê a relação da sociedade com as crianças autistas?</span>
+                </div>
+                <div class="answer">
+                    E assim, isso em relação à sociedade, a sociedade é muito preconituosa. É uma sociedade que as crianças autistas têm suas prioridades, mas nem todo mundo, nem todo lugar, eles aceitam e cumprem com essas prioridades das crianças autistas.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>5. Quais são as maiores dificuldades que você enfrenta hoje com seu filho?</span>
+                </div>
+                <div class="answer">
+                    A dificuldade que eu mais vejo com meu filho hoje é pra sair com ele, porque ele não gosta de movimento, de muita gente, ele não gosta de entrar em lugares desconhecidos.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>6. Como está sendo a experiência dele na escola?</span>
+                </div>
+                <div class="answer">
+                    Na escola também ele não tem um cuidador, ele sai mais cedo da escola, 16:00hrs, então eles perdem muito. Porque se tivesse um cuidador estaria mais tempo com ele, dando atenção dentro da sala de aula. E uma hora a menos dentro da sala de aula também faz diferença. São crianças inteligentes, mas o horário faz diferença.
+                </div>
+            </div>
+
+            <div class="interview-block">
+                <div class="question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>7. Como está o desenvolvimento dele atualmente?</span>
+                </div>
+                <div class="answer">
+                    A gente tá conseguindo ir para as terapias, ele está evoluindo, ele está melhorando bastante.
+                </div>
+            </div>
+        </section>
+                     
+    </main>
+
+    <footer>
+        <div class="nav-logo" style="justify-content: center; margin-bottom: 15px;">
+            <img src="logo.jpg" alt="Logo TeaColher">
+            TEAcolher
+        </div>
+        <p>2026 Projeto TEAcolher</p>
+        <p class="footer-school">EEEP Francisco Lima de Aguiar | 2º Curso de Desenvolvimento de Sistemas</p>
+    </footer>
+</body>
+</html>

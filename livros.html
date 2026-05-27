@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital - TeaColher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-blue: #e0f2fe;
+            --deep-blue: #0369a1;
+            --accent-purple: #8b5cf6;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--soft-blue);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        @keyframes pageLoadReveal {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header { animation: pageLoadReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .main-wrapper { animation: pageLoadReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 0.3s; }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+            font-weight: 700; 
+            font-size: 2.2rem; 
+            color: var(--deep-blue); 
+        }
+        .nav-logo img { 
+            width: 75px; 
+            height: 75px; 
+            border-radius: 50%; 
+            border: 2px solid var(--accent-purple); 
+            object-fit: cover; 
+        }
+        
+        nav ul { display: flex; list-style: none; gap: 15px; }
+        
+        .btn-nav {
+            padding: 8px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            background: var(--white);
+            border: 2px solid #cbd5e1; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .btn-nav:hover, .btn-nav.active {
+            background: var(--white);
+            color: var(--accent-purple);
+            border-color: var(--accent-purple);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+        }
+
+        .main-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        .section-title i { color: var(--accent-purple); }
+
+        .subtitle {
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .featured-book-container {
+            margin-bottom: 70px;
+        }
+
+        .featured-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 40px;
+            border: 3px solid var(--accent-purple);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.12);
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            transition: 0.4s ease-in-out;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: 0 25px 50px rgba(139, 92, 246, 0.18);
+        }
+
+        .featured-cover {
+            flex: 0 0 280px;
+            height: 380px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .featured-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .featured-info h3 {
+            color: var(--deep-blue);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .featured-info p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .book-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 25px;
+            border: 2px solid #cbd5e1;
+            transition: 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 40px rgba(3, 105, 161, 0.08);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 220px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-info h3 {
+            color: var(--deep-blue);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            margin-top: 5px;
+        }
+
+        .book-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--accent-purple);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-top: auto;
+        }
+
+        .btn-download:hover {
+            background: var(--deep-blue);
+            box-shadow: 0 5px 15px rgba(3, 105, 161, 0.2);
+        }
+
+        .tag {
+            align-self: flex-start;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .tag-ebook { background: #dcfce7; color: #166534; }
+        .tag-reading { background: #fef9c3; color: #854d0e; }
+
+        footer { background: var(--white); padding: 40px 5%; text-align: center; border-top: 1px solid #eee; margin-top: 80px; }
+
+        @media (max-width: 992px) {
+            .featured-card { flex-direction: column; text-align: center; padding: 30px; }
+            .featured-cover { flex: 0 0 auto; width: 220px; height: 300px; }
+            .featured-info { align-items: center; }
+            .featured-card .btn-download { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            .books-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="top: -100px; left: -100px;"></div>
+    <div class="blob" style="bottom: 100px; right: -100px; background: #fae8ff;"></div>
+
+    <header>
+        <div class="nav-logo">
+            <img src="logo.jpg" alt="Logo TeaColher">
+            TEAcolher
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="btn-nav">Início</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-wrapper">
+        
+        <section class="featured-book-container">
+            <div class="section-title">
+                <i class="fa-solid fa-book-open"></i>
+                <h2>Nosso Livro Digital</h2>
+            </div>
+            <p class="subtitle">Apresentamos a nossa principal publicação literária digital, desenvolvida com dedicação para espalhar conhecimento e acolhimento.</p>
+
+            <article class="featured-card">
+                <div class="featured-cover">
+                    <img src="livro1.jpg" alt="Capa do Livro Principal TeaColher">
+                </div>
+                <div class="featured-info">
+                    <div class="tag tag-reading">Leitura Recomendada</div>
+                    <h3>TEAcolher: Outra face do cuidado</h3>
+                    <p>O livro reúne pesquisas, reflexões e relatos sobre a maternidade atípica. Seu objetivo é promover conscientização, acolhimento e empatia de forma totalmente acessível para a sociedade.</p>
+                    
+                    <a href="livro1.pdf" class="btn-download" style="background: var(--deep-blue); max-width: 300px;">
+                        <i class="fa-solid fa-book-bookmark"></i> Acessar Livro Digital
+                    </a>
+                </div>
+            </article>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <i class="fa-solid fa-file-pdf"></i>
+                <h2>E-books Gratuitos</h2>
+            </div>
+            <p class="subtitle">Materiais complementares focados em auxiliar e orientar sua jornada de conscientização.</p>
+
+            <div class="books-grid">
+                <article class="book-card">
+                    <div>
+                        <div class="tag tag-ebook">Conteúdo Digital</div>
+                        <div class="book-cover" style="margin-top: 10px;">
+                            <img src="capa-ebook1.jpg" alt="Capa E-book 1"> 
+                        </div>
+                        <div class="book-info">
+                            <h3>Resiliência</h3>
+                            <p>Uma reflexão profunda sobre a jornada da maternidade atípica diante do preconceito e das adversidades, abordando a força dessas mulheres sem romantizar o cansaço extremo.</p>
+                        </div>
+                    </div>
+                    <a href="Resiliencia.pdf" class="btn-download" download>
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Acessar E-book
+                    </a>
+                </article>
+
+                <article class="book-card">
+                    <div>
+                        <div class="tag tag-ebook">Conteúdo Digital</div>
+                        <div class="book-cover" style="margin-top: 10px;">
+                            <img src="capa-ebook2.jpg" alt="Capa E-book 2">
+                        </div>
+                        <div class="book-info">
+                            <h3>Autocuidado</h3>
+                            <p>Um guia prático que ensina mães atípicas a protegerem a própria saúde mental por meio do autocuidado possível.</p>
+                        </div>
+                    </div>
+                    <a href="Resiliencia.pdf" class="btn-download" download>
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Acessar E-book
+                    </a>
+                </article>
+
+                <article class="book-card">
+                    <div>
+                        <div class="tag tag-ebook">Conteúdo Digital</div>
+                        <div class="book-cover" style="margin-top: 10px;">
+                            <img src="capa-ebook3.jpg" alt="Capa E-book 3">
+                        </div>
+                        <div class="book-info">
+                            <h3>Autogestão</h3>
+                            <p>Um guia focado em sobrevivência emocional e reconstrução interna, ensinando a administrar a rotina e a cuidar da própria mente enquanto se cuida intensamente do outro.</p>
+                        </div>
+                    </div>
+                    <a href="livro 3 AUTOGESTÃO 1.pdf" class="btn-download" download>
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Acessar E-book
+                    </a>
+                </article>
+            </div>
+        </section>
+                     
+    </main>
+
+    <footer>
+        <div class="nav-logo" style="justify-content: center; margin-bottom: 15px;">
+            <img src="logo.jpg" alt="Logo TeaColher">
+            TEAcolher
+        </div>
+        <p>2026 Projeto TEAcolher</p>
+        <p class="footer-school">EEEP Francisco Lima de Aguiar | 2º Curso de Desenvolvimento de Sistemas</p>
+    </footer>
+</body>
+</html>
